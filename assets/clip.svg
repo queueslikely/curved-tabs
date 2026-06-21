@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <clipPath id="tabStart" clipPathUnits="objectBoundingBox">
+            <path d="m 1,0 0.05,0 0,1 -1,0 0,-0.029851 C 0.32082458,0.955123 0.4353096,0.80726 0.48499998,0.533049 0.51819998,0.34968 0.535,0.003625 1,0 z"/>
+        </clipPath>
+        <clipPath id="tabEnd" clipPathUnits="objectBoundingBox">
+            <path d="m 0,0 -0.05,0 0,1 1,0 0,-0.029851 C 0.67917542,0.955123 0.56569036,0.80726 0.51599998,0.533049 0.48279998,0.34968 0.465,0.003625 0,0 z"/>
+        </clipPath>
+    </defs>
+</svg>
