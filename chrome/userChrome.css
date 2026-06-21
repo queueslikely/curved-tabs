@@ -1,0 +1,165 @@
+/*
+    curved-tabs - userChrome.css
+    https://github.com/queueslikely/curved-tabs
+*/
+
+:root {
+    /* Various Firefox variables */
+    --tab-min-height: 30px !important;
+    --tabstrip-min-height: calc(var(--tab-min-height) + var(--tabstrip-margin-top)) !important;
+
+    /* userChrome.css variables */
+    --tab-width: 240px;
+    --tab-curve-width: 30px;
+    --tab-middle-min-width: 30px;
+    --tabstrip-margin-top: 2px;
+    --tab-margin: calc(var(--tab-curve-width) / -2);
+    --tab-content-margin: calc(var(--tab-curve-width) / 2);
+
+    --newtab-icon-width: 16px;
+    --newtab-margin: calc(var(--newtab-icon-width) / -2);
+    --newtab-container-padding-right: calc(var(--newtab-icon-width) / 2);
+
+    /* Curved tab SVG clipPaths */
+    --curve-tab-start: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="tabStart" clipPathUnits="objectBoundingBox"><path d="m 1,0 0.05,0 0,1 -1,0 0,-0.029851 C 0.32082458,0.955123 0.4353096,0.80726 0.48499998,0.533049 0.51819998,0.34968 0.535,0.003625 1,0 z"/></clipPath></defs></svg>#tabStart');
+    --curve-tab-end: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="tabEnd" clipPathUnits="objectBoundingBox"><path d="m 0,0 -0.05,0 0,1 1,0 0,-0.029851 C 0.67917542,0.955123 0.56569036,0.80726 0.51599998,0.533049 0.48279998,0.34968 0.465,0.003625 0,0 z"/></clipPath></defs></svg>#tabEnd');
+}
+
+/* Set tab widths */
+.tabbrowser-tab[fadein]:not([pinned]):not([style*="max-width"]) {
+    max-width: var(--tab-width) !important;
+}
+
+/* Margin between top of window and tabs */
+.tab-stack, #tabs-newtab-button, #new-tab-button {
+    margin-top: var(--tabstrip-margin-top) !important;
+}
+
+/* Tabs */
+.tab-background {
+    flex-direction: row !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+.tab-background .tab-context-line {
+    flex: 1;
+    min-width: var(--tab-middle-min-width);
+}
+
+.tab-loading-burst {
+    display: none;
+}
+
+.tabbrowser-tab:first-of-type {
+    margin-inline-start: 0 !important;
+}
+
+.tab-content {
+    margin: 0 var(--tab-content-margin);
+}
+
+.tabbrowser-tab .close-icon:hover {
+    border-radius: 50% !important;
+}
+
+.tab-group-line {
+    z-index: 5;
+}
+
+/* Pinned tabs */
+#pinned-tabs-container .tabbrowser-tab:last-of-type {
+    margin-inline-end: 0 !important;
+}
+
+/* New tab buttons */
+#tabs-newtab-button .toolbarbutton-icon,
+#new-tab-button .toolbarbutton-icon{
+    width: var(--newtab-icon-width) !important;
+    border-radius: 0 !important;
+    padding: var(--toolbarbutton-padding-inner) 0 !important;
+    margin-inline: var(--newtab-margin) !important;
+}
+
+#tabs-newtab-button::before,
+#tabs-newtab-button::after,
+#new-tab-button::before,
+#new-tab-button::after {
+    height: 100%;
+}
+
+#tabbrowser-arrowscrollbox-periphery {
+    padding-right: var(--newtab-container-padding-right);
+}
+
+#tabs-newtab-button {
+    z-index: 5;
+}
+
+/* Curves */
+.tab-background::before,
+.tab-background::after,
+#tabs-newtab-button::before,
+#tabs-newtab-button::after,
+#new-tab-button::before,
+#new-tab-button::after {
+    content: '';
+    display: block;
+    width: var(--tab-curve-width);
+}
+
+.tab-background::before,
+#tabs-newtab-button::before,
+#new-tab-button::before {
+    clip-path: var(--curve-tab-start);
+}
+
+.tab-background::after,
+#tabs-newtab-button::after,
+#new-tab-button::after {
+    clip-path: var(--curve-tab-end);
+}
+
+.tabbrowser-tab, #tabs-newtab-button, #new-tab-button {
+    margin-inline: var(--tab-margin) !important;
+}
+
+/* Selected tab */
+.tab-background[selected]::before,
+.tab-background[selected]::after,
+.tab-background[selected] .tab-context-line {
+    background-color: var(--toolbar-background-color);
+}
+
+.tabbrowser-tab[selected] {
+    z-index: 10;
+}
+
+/* On hover - tab */
+.tabbrowser-tab:not([selected]):hover .tab-background::before,
+.tabbrowser-tab:not([selected]):hover .tab-background::after,
+.tabbrowser-tab:not([selected]):hover .tab-context-line {
+    background-color: color-mix(in srgb, currentcolor 15%, transparent);
+}
+
+/* On hover - new tab button */
+#tabs-newtab-button:hover::before,
+#tabs-newtab-button:hover::after,
+#tabs-newtab-button[open]::before,
+#tabs-newtab-button[open]::after,
+#new-tab-button:hover::before,
+#new-tab-button:hover::after,
+#new-tab-button[open]::before,
+#new-tab-button[open]::after {
+    background-color: var(--toolbarbutton-background-color-hover) !important;
+}
+
+#tabs-newtab-button:hover .toolbarbutton-icon,
+#tabs-newtab-button[open] .toolbarbutton-icon,
+#new-tab-button:hover .toolbarbutton-icon,
+#new-tab-button[open] .toolbarbutton-icon {
+    background-color: transparent !important;
+}
