@@ -1,4 +1,6 @@
 # curved-tabs
+![Curved tabs in FireFox](images/windows_10_dark_theme.jpg)
+
 A userChrome.css stylesheet to add curved tabs back to Firefox, similar to those from the Australis UI that shipped with older versions.
 
 If you're a previous user of [photon-australis](https://github.com/wilfredwee/photon-australis), then this is probably the theme for you.
